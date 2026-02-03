@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Data Analyst</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1>AI Data Analyst</h1>
+            <p class="subtitle">Ask questions about your data in natural language</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left Panel: Upload and Schema -->
+            <aside class="sidebar">
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <h2>Upload Data</h2>
+                    <div class="upload-area" id="upload-area">
+                        <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.json,.sqlite,.db,.parquet" hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">📁</div>
+                            <p>Drag & drop a file here</p>
+                            <p class="upload-hint">or click to browse</p>
+                            <p class="supported-formats">CSV, XLSX, JSON, SQLite, Parquet</p>
+                        </div>
+                    </div>
+                    <div id="upload-status" class="upload-status hidden"></div>
+                </section>
+
+                <!-- Schema Section -->
+                <section class="schema-section hidden" id="schema-section">
+                    <h2>Data Schema</h2>
+                    <div class="schema-info" id="schema-info">
+                        <div class="schema-summary" id="schema-summary"></div>
+                        <button class="view-data-btn" id="view-data-btn">
+                            <span class="btn-icon">📊</span>
+                            View Data
+                        </button>
+                        <div class="schema-columns" id="schema-columns"></div>
+                    </div>
+                </section>
+
+                <!-- Sample Questions -->
+                <section class="samples-section hidden" id="samples-section">
+                    <h2>Sample Questions</h2>
+                    <div class="sample-questions" id="sample-questions"></div>
+                </section>
+            </aside>
+
+            <!-- Right Panel: Chat Interface -->
+            <div class="chat-panel">
+                <!-- Chat History -->
+                <div class="chat-history" id="chat-history">
+                    <div class="welcome-message">
+                        <h3>Welcome!</h3>
+                        <p>Upload a data file to get started. Once uploaded, you can ask questions about your data in natural language.</p>
+                        <p>Examples:</p>
+                        <ul>
+                            <li>"What is the average sales amount?"</li>
+                            <li>"Show me the top 10 customers by revenue"</li>
+                            <li>"What's the correlation between price and quantity?"</li>
+                            <li>"Forecast sales for the next 6 months"</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Input Area -->
+                <div class="chat-input-area" id="chat-input-area">
+                    <textarea
+                        id="question-input"
+                        placeholder="Ask a question about your data..."
+                        rows="2"
+                        disabled
+                    ></textarea>
+                    <button id="send-button" disabled>
+                        <span class="send-icon">➤</span>
+                        Ask
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Qwen2.5-Coder-7B | Local AI Analysis</p>
+        </footer>
+    </div>
+
+    <!-- Data Preview Modal -->
+    <div class="modal-overlay hidden" id="data-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Data Preview</h2>
+                <span class="modal-info" id="data-modal-info"></span>
+                <button class="modal-close" id="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="data-table-container" id="data-table-container"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="load-more-btn hidden" id="load-more-btn">Load More Rows</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p id="loading-text">Processing...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
